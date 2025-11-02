@@ -1,188 +1,175 @@
-# 🏥 InsightCare Healthcare Application
+# InsightCare - Quantum AI-Powered Healthcare Platform
 
-Full-stack AI-powered disease diagnosis system with FastAPI backend and Next.js frontend.
+InsightCare is a cutting-edge healthcare application leveraging quantum AI technology to provide highly accurate, personalized disease diagnosis from symptom analysis with exceptional precision.
 
----
+## Features
 
-## 🚀 Quick Start
+- 🔐 **Secure Authentication** - OAuth2 authentication via Google using NextAuth.js
+- 📝 **Symptom Input Form** - Dynamic form with React Hook Form for adding multiple symptoms
+- 📊 **Interactive Dashboard** - Visual diagnosis results with charts and detailed recommendations
+- 🎨 **Modern UI** - Material-UI components with custom healthcare-themed design
+- 📱 **Responsive Design** - Fully responsive on mobile and desktop devices
+- 🔒 **Protected Routes** - Secure pages that require authentication
+- ⚡ **State Management** - Redux Toolkit for global state management
+- 🔄 **API Integration** - React Query for efficient data fetching and caching
 
-### **Option 1: One-Click Start (Recommended)**
+## Tech Stack
 
-**Double-click:** `START-INSIGHTCARE.bat`
+- **Framework:** Next.js 14 with App Router
+- **Language:** TypeScript
+- **UI Library:** Material-UI (MUI)
+- **Form Handling:** React Hook Form
+- **State Management:** Redux Toolkit
+- **Authentication:** NextAuth.js
+- **API Client:** Axios with React Query
+- **Charts:** MUI X-Charts
+- **Styling:** Material-UI theming with healthcare color palette
 
-This will:
-- Start the backend server (port 8000)
-- Start the frontend server (port 3000)
-- Open the app in your browser automatically
+## Getting Started
 
-### **Option 2: Manual Start**
+### Prerequisites
 
-**1. Start Backend:**
-```powershell
-cd insightcare-backend
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
+- Node.js 18+ installed
+- npm or yarn package manager
+- Google OAuth credentials (for authentication)
 
-**2. Start Frontend (new terminal):**
-```powershell
-cd insightcare-frontend
+### Installation
+
+1. Clone the repository:
+\`\`\`bash
+git clone <repository-url>
+cd InsightCare
+\`\`\`
+
+2. Install dependencies:
+\`\`\`bash
+npm install
+\`\`\`
+
+3. Set up environment variables:
+   - Copy `.env.local.example` to `.env.local`
+   - Add your Google OAuth credentials:
+     - `GOOGLE_CLIENT_ID`
+     - `GOOGLE_CLIENT_SECRET`
+   - Generate a secret for `NEXTAUTH_SECRET`
+
+4. Run the development server:
+\`\`\`bash
 npm run dev
-```
+\`\`\`
 
-**3. Open Browser:**
-- Frontend: http://localhost:3000
-- Backend API Docs: http://127.0.0.1:8000/docs
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
----
+## Project Structure
 
-## 📋 Why Servers Keep Stopping
+\`\`\`
+InsightCare/
+├── src/
+│   ├── app/                    # Next.js app router pages
+│   │   ├── api/               # API routes
+│   │   ├── login/             # Login page
+│   │   ├── symptoms/          # Symptom input page
+│   │   ├── dashboard/         # Results dashboard
+│   │   ├── layout.tsx         # Root layout
+│   │   └── page.tsx           # Home page
+│   ├── components/            # Reusable components
+│   │   ├── common/           # Common UI components
+│   │   ├── dashboard/        # Dashboard-specific components
+│   │   ├── layout/           # Layout components
+│   │   ├── providers/        # Context providers
+│   │   └── symptoms/         # Symptom form components
+│   ├── lib/                   # Utility libraries
+│   │   └── api/              # API client and endpoints
+│   ├── store/                 # Redux store
+│   │   ├── slices/           # Redux slices
+│   │   ├── hooks.ts          # Typed Redux hooks
+│   │   └── store.ts          # Store configuration
+│   └── theme/                 # MUI theme configuration
+├── public/                    # Static assets
+├── .env.local.example        # Environment variables template
+├── next.config.mjs           # Next.js configuration
+├── tsconfig.json             # TypeScript configuration
+└── package.json              # Project dependencies
+\`\`\`
 
-**Common Reasons:**
+## Key Features
 
-1. **VS Code Terminal Issues:**
-   - VS Code terminals can stop when switching tabs or closing VS Code
-   - **Solution:** Use the `.bat` files which run in separate CMD windows
+### Authentication
+- Google OAuth integration via NextAuth.js
+- Secure session management
+- Protected routes that redirect to login if not authenticated
 
-2. **Port Conflicts:**
-   - Another app using port 3000 or 8000
-   - **Check:** `netstat -ano | findstr ":3000 :8000"`
-   - **Fix:** Kill the process or change ports
+### Symptom Input
+- Dynamic form with ability to add/remove symptom entries
+- Field validation with error messages
+- Severity and duration selection for each symptom
 
-3. **Python/Node Not in PATH:**
-   - Commands not found after terminal restart
-   - **Fix:** Restart VS Code or use full paths in `.bat` files
+### Dashboard
+- Visual probability distribution with pie charts
+- Detailed diagnosis cards with recommendations
+- Severity indicators (low, medium, high)
+- Responsive grid layout
 
-4. **Ctrl+C Accidentally Pressed:**
-   - Stops the server in terminal
-   - **Solution:** Use persistent `.bat` files
+### UI/UX
+- Healthcare-themed color palette (blues, whites, greens)
+- Accessible navigation and semantic HTML
+- Loading states and error handling
+- Mobile-responsive design
 
-5. **Computer Sleep/Hibernate:**
-   - Servers stop when computer sleeps
-   - **Fix:** Restart using `.bat` files
+## Available Scripts
 
----
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
 
-## ✅ Recommended Workflow
+## Configuration
 
-### **For Development:**
+### Google OAuth Setup
 
-1. **Double-click** `START-INSIGHTCARE.bat` on your desktop
-2. Two CMD windows will open (don't close them!)
-3. Browser opens automatically to http://localhost:3000
-4. Make code changes - servers auto-reload
-5. When done, close the CMD windows
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new project or select an existing one
+3. Enable Google+ API
+4. Create OAuth 2.0 credentials
+5. Add authorized redirect URIs:
+   - `http://localhost:3000/api/auth/callback/google` (development)
+   - Your production URL + `/api/auth/callback/google`
 
-### **For Production:**
+### Environment Variables
 
-See deployment guides in:
-- `insightcare-backend/README.md` - Backend deployment
-- `insightcare-frontend/README.md` - Frontend deployment
+\`\`\`env
+NEXTAUTH_SECRET=your-secret-key-here
+NEXTAUTH_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+NEXT_PUBLIC_API_URL=http://localhost:8000/api
+\`\`\`
 
----
+## Backend Integration
 
-## 🔧 Troubleshooting
+The frontend is designed to integrate with a backend API. Update the `NEXT_PUBLIC_API_URL` environment variable to point to your backend server.
 
-### **Servers Won't Start:**
+Expected API endpoints:
+- `POST /api/diagnose` - Submit symptoms and receive diagnosis
+- `GET /api/history` - Retrieve user's diagnosis history
 
-```powershell
-# Check if ports are in use
-netstat -ano | findstr ":3000 :8000"
+## Contributing
 
-# Kill processes on those ports
-Get-Process -Id <PID> | Stop-Process -Force
+Contributions are welcome! Please follow these steps:
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a pull request
 
-# Restart servers
-START-INSIGHTCARE.bat
-```
+## License
 
-### **Backend Database Error:**
+This project is licensed under the MIT License.
 
-```powershell
-# Check PostgreSQL is running
-Get-Service | Where-Object {$_.Name -like "*postgresql*"}
+## Disclaimer
 
-# If stopped, start it
-Start-Service postgresql-x64-18
-```
+This application is for educational and informational purposes only. It should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of qualified health providers with questions you may have regarding medical conditions.
 
-### **Frontend Can't Connect to Backend:**
+## Support
 
-1. Check backend is running: http://127.0.0.1:8000/docs
-2. Check CORS settings in `insightcare-backend/app/main.py`
-3. Verify `.env.local` has: `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api`
-
----
-
-## 📂 Project Structure
-
-```
-healthcare web app/
-├── START-INSIGHTCARE.bat    ← Click this to start everything!
-├── start-backend.bat         ← Start backend only
-├── start-frontend.bat        ← Start frontend only
-│
-├── insightcare-backend/      ← FastAPI Backend
-│   ├── app/
-│   │   ├── api/             (auth, diagnosis, health endpoints)
-│   │   ├── models/          (SQLAlchemy database models)
-│   │   ├── schemas/         (Pydantic validation)
-│   │   ├── services/        (business logic + AI)
-│   │   └── utils/           (security, JWT, dependencies)
-│   ├── .env                 (database config)
-│   └── requirements.txt
-│
-└── insightcare-frontend/     ← Next.js Frontend
-    ├── app/
-    │   ├── login/           (login page)
-    │   ├── register/        (registration)
-    │   ├── dashboard/       (main diagnosis UI)
-    │   └── history/         (diagnosis history)
-    ├── contexts/            (auth state management)
-    ├── lib/                 (API client, types)
-    └── .env.local           (backend URL config)
-```
-
----
-
-## 🎯 Features
-
-✅ **Authentication:** JWT-based login/register  
-✅ **AI Diagnosis:** Symptom analysis with 5 disease patterns  
-✅ **History:** Track all diagnoses  
-✅ **Security:** bcrypt password hashing, input validation  
-✅ **Database:** PostgreSQL with SQLAlchemy ORM  
-✅ **Modern UI:** Next.js 14 + Tailwind CSS  
-
----
-
-## 🌐 URLs
-
-| Service | URL | Description |
-|---------|-----|-------------|
-| **Frontend** | http://localhost:3000 | Main application |
-| **Backend API** | http://127.0.0.1:8000 | REST API |
-| **API Docs** | http://127.0.0.1:8000/docs | Swagger UI |
-| **ReDoc** | http://127.0.0.1:8000/redoc | Alternative docs |
-
----
-
-## 📧 Support
-
-**Having issues?**
-1. Check both CMD windows for error messages
-2. Verify PostgreSQL is running
-3. Check the troubleshooting section above
-4. Review logs in the terminal windows
-
----
-
-## 📝 Password Requirements
-
-- **Minimum:** 6 characters
-- **Maximum:** 72 characters (bcrypt limit)
-- **Must include:** Letters AND numbers
-- Example: `Test123`, `MyPassword2024`
-
----
-
-**Made with ❤️ by InsightCare Team**
+For issues and questions, please open an issue in the GitHub repository.
