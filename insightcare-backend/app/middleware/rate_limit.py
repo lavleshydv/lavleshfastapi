@@ -14,3 +14,6 @@ def rate_limit_exceeded_handler(request: Request, exc: RateLimitExceeded):
         "detail": "Rate limit exceeded. Please try again later.",
         "retry_after": exc.detail,
     }
+
+
+sele
