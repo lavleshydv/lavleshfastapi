@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Backend Integration</title>
+</head>
+
+<body>
+    <h1>InsightCare Backend Integration Test</h1>
+
+    <h2>1. Health Check</h2>
+    <button onclick="testHealth()">Test Health Endpoint</button>
+    <pre id="health-result"></pre>
+
+    <h2>2. Register User</h2>
+    <button onclick="testRegister()">Test Register</button>
+    <pre id="register-result"></pre>
+
+    <h2>3. Login User</h2>
+    <button onclick="testLogin()">Test Login</button>
+    <pre id="login-result"></pre>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:8000/api';
+
+        async function testHealth() {
+            try {
+                const response = await fetch(`${API_URL}/health`);
+                const data = await response.json();
+                document.getElementById('health-result').textContent =
+                    '✅ SUCCESS:\n' + JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('health-result').textContent =
+                    '❌ ERROR:\n' + error.message;
+            }
+        }
+
+        async function testRegister() {
+            try {
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: 'Test User ' + Date.now(),
+                        email: 'test' + Date.now() + '@example.com',
+                        password: 'Test123456'
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('register-result').textContent =
+                    (response.ok ? '✅ SUCCESS:\n' : '❌ ERROR:\n') + JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('register-result').textContent =
+                    '❌ ERROR:\n' + error.message;
+            }
+        }
+
+        async function testLogin() {
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'test@example.com',
+                        password: 'test123'
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('login-result').textContent =
+                    (response.ok ? '✅ SUCCESS:\n' : '❌ ERROR:\n') + JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('login-result').textContent =
+                    '❌ ERROR:\n' + error.message;
+            }
+        }
+    </script>
+</body>
+
+</html>

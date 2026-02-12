@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: insightcare-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://insightcare_user:insightcare_pass@db:5432/insightcare
+      - SECRET_KEY=${SECRET_KEY:-supersecretjwtkey-min-32-characters-for-production}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}
+      - ENVIRONMENT=production
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - insightcare-network
+
+  db:
+    image: postgres:15-alpine
+    container_name: insightcare-db
+    environment:
+      - POSTGRES_USER=insightcare_user
+      - POSTGRES_PASSWORD=insightcare_pass
+      - POSTGRES_DB=insightcare
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    networks:
+      - insightcare-network
+
+volumes:
+  postgres-data:
+
+networks:
+  insightcare-network:
+    driver: bridge
